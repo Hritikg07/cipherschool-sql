@@ -1,0 +1,136 @@
+@import './variables';
+@import './mixins';
+
+.assignment-list {
+  width: 100%;
+
+  &--loading,
+  &--error {
+    @include flex-center;
+    min-height: 50vh;
+    flex-direction: column;
+  }
+}
+
+.assignment-list__title {
+  margin-bottom: $spacing-lg;
+  text-align: center;
+
+  @include tablet {
+    text-align: left;
+    margin-bottom: $spacing-xl;
+  }
+}
+
+.assignment-list__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  width: 100%;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-xl;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.assignment-list__spinner {
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+}
+
+.assignment-list__error-message {
+  color: $color-error;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-lg;
+}
+
+.assignment-list__retry-button {
+  @include button-primary;
+}
+
+.assignment-card {
+  @include card;
+  cursor: pointer;
+  transition: transform $transition-base, box-shadow $transition-base;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &:active {
+    transform: translateY(-2px);
+  }
+}
+
+.assignment-card__header {
+  @include flex-between;
+  margin-bottom: $spacing-md;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.assignment-card__title {
+  font-size: $font-size-lg;
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.assignment-card__difficulty {
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &--easy {
+    background-color: rgba($color-success, 0.2);
+    color: darken($color-success, 10%);
+  }
+
+  &--medium {
+    background-color: rgba($color-warning, 0.2);
+    color: darken($color-warning, 10%);
+  }
+
+  &--hard {
+    background-color: rgba($color-error, 0.2);
+    color: darken($color-error, 10%);
+  }
+}
+
+.assignment-card__description {
+  color: $color-text-secondary;
+  margin-bottom: $spacing-lg;
+  flex: 1;
+  font-size: $font-size-sm;
+
+  @include tablet {
+    font-size: $font-size-base;
+  }
+}
+
+.assignment-card__footer {
+  margin-top: auto;
+  padding-top: $spacing-md;
+}
+
+.assignment-card__button {
+  @include button-primary;
+  width: 100%;
+  font-size: $font-size-sm;
+
+  @include tablet {
+    font-size: $font-size-base;
+  }
+}
+

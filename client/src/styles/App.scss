@@ -1,0 +1,133 @@
+@import './variables';
+@import './mixins';
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__header {
+  background-color: $color-bg-dark;
+  color: $color-text-light;
+  padding: $spacing-md $spacing-lg;
+  box-shadow: $shadow-md;
+
+  @include tablet {
+    padding: $spacing-lg $spacing-xl;
+  }
+}
+
+.app__header-content {
+  @include flex-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.app__header-left {
+  flex: 1;
+  min-width: 200px;
+}
+
+.app__header-right {
+  @include flex-center;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.app__user-name {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.9);
+
+  @include tablet {
+    font-size: $font-size-base;
+  }
+}
+
+.app__logout-button {
+  @include button-secondary;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: $color-text-light;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: $font-size-sm;
+
+  @include tablet {
+    font-size: $font-size-base;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.app__login-link,
+.app__signup-link {
+  @include button-base;
+  text-decoration: none;
+  font-size: $font-size-sm;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: $color-text-light;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  @include tablet {
+    font-size: $font-size-base;
+  }
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.app__signup-link {
+  background-color: $color-primary;
+  border-color: $color-primary;
+
+  &:hover {
+    background-color: $color-primary-dark;
+  }
+}
+
+.app__title {
+  font-size: $font-size-xl;
+  margin-bottom: $spacing-xs;
+  color: $color-text-light;
+
+  @include tablet {
+    font-size: $font-size-xxl;
+  }
+}
+
+.app__subtitle {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0;
+
+  @include tablet {
+    font-size: $font-size-base;
+  }
+}
+
+.app__main {
+  flex: 1;
+  padding: $spacing-md;
+  max-width: 100%;
+  margin: 0 auto;
+  width: 100%;
+
+  @include tablet {
+    padding: $spacing-lg;
+    max-width: 1200px;
+  }
+
+  @include desktop {
+    padding: $spacing-xl;
+    max-width: 1400px;
+  }
+
+  @include large {
+    max-width: 1600px;
+  }
+}
+
